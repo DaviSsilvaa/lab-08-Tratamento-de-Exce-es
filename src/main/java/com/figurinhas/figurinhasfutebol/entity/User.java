@@ -25,7 +25,6 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
-    // Getters e Setters
     public Long getId() {
         return id;
     }

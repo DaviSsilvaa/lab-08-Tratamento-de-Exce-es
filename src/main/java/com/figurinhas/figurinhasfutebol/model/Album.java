@@ -19,7 +19,6 @@ public class Album {
         this.titulo = titulo;
     }
 
-    // Getters e Setters
     public Long getId() { return id; }
     public String getTitulo() { return titulo; }
     public void setTitulo(String titulo) { this.titulo = titulo; }

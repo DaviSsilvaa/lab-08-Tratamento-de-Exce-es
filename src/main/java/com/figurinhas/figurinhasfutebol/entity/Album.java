@@ -25,7 +25,7 @@ public class Album {
 
     private List<Figurinha> figurinhas;
 
-    // Getters e Setters
+
     public Long getId() {
         return id;
     }

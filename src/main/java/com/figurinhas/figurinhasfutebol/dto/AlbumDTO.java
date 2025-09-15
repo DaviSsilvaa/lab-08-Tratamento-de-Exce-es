@@ -12,7 +12,6 @@ public class AlbumDTO {
 
     private List<Long> figurinhaIds;
 
-    // Getters e Setters
     public Long getUserId() {
         return userId;
     }

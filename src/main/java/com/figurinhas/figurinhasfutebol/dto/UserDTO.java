@@ -12,7 +12,6 @@ public class UserDTO {
     @Email(message = "E-mail inválido")
     private String email;
 
-    // Getters e Setters
     public String getNome() {
         return nome;
     }

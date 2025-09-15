@@ -4,11 +4,14 @@ import com.figurinhas.figurinhasfutebol.dto.UserDTO;
 import com.figurinhas.figurinhasfutebol.dto.UserResponseDTO;
 import com.figurinhas.figurinhasfutebol.service.UserService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Validated
 @RestController
 @RequestMapping("/usuarios")
 public class UserController {
@@ -18,8 +21,6 @@ public class UserController {
     public UserController(UserService userService) {
         this.userService = userService;
     }
-
-
 
     @PostMapping
     public ResponseEntity<UserResponseDTO> criarUsuario(@RequestBody @Valid UserDTO dto) {
@@ -33,17 +34,21 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponseDTO> obterUsuario(@PathVariable Long id) {
+    public ResponseEntity<UserResponseDTO> obterUsuario(
+            @PathVariable @Min(value = 1, message = "ID deve ser maior que 0") Long id) {
         return ResponseEntity.ok(userService.obter(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UserResponseDTO> atualizarUsuario(@PathVariable Long id, @RequestBody @Valid UserDTO dto) {
+    public ResponseEntity<UserResponseDTO> atualizarUsuario(
+            @PathVariable @Min(value = 1, message = "ID deve ser maior que 0") Long id,
+            @RequestBody @Valid UserDTO dto) {
         return ResponseEntity.ok(userService.atualizar(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletarUsuario(@PathVariable Long id) {
+    public ResponseEntity<Void> deletarUsuario(
+            @PathVariable @Min(value = 1, message = "ID deve ser maior que 0") Long id) {
         userService.remover(id);
         return ResponseEntity.noContent().build();
     }

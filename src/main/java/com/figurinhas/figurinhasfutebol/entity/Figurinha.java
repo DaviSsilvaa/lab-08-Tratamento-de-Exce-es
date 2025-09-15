@@ -28,7 +28,6 @@ public class Figurinha {
     @ManyToMany(mappedBy = "figurinhas")
     private List<Album> albums;
 
-    // Getters e Setters
     public Long getId() {
         return id;
     }

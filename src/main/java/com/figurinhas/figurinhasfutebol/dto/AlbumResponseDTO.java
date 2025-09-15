@@ -11,7 +11,6 @@ public class AlbumResponseDTO {
         this.titulo = titulo;
     }
 
-    // Getters e Setters
     public Long getId() {
         return id;
     }

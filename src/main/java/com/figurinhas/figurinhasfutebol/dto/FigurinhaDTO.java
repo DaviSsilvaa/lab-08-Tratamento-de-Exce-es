@@ -24,7 +24,6 @@ public class FigurinhaDTO {
 
     private List<Long> albumIds;
 
-    // Getters e Setters
     public String getNomeJogador() {
         return nomeJogador;
     }
